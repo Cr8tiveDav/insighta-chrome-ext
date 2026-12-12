@@ -18,7 +18,12 @@ The extension requires a local proxy server to securely communicate with the Gem
     ```bash
     npm install
     ```
-3.  Start the local development server:
+3.  Create a `.env.local` file inside the `api-proxy` directory and add your Google Gemini API key:
+    ```env
+    AI_API_KEY=your_gemini_api_key_here
+    ```
+    You can generate a key from [Google AI Studio](https://aistudio.google.com/apikey).
+4.  Start the local development server:
     ```bash
     npm run dev
     ```
@@ -54,7 +59,7 @@ The application follows a secure client-server model:
 
 ## AI Integration Details
 
-The extension utilizes the Gemini 1.5 Flash model through the `@google/generative-ai` SDK. The integration uses a structured prompt that instructs the AI to return a specific JSON object containing a bulleted summary, a single-sentence insight, and an estimated reading time based on a standard rate of 200 words per minute.
+The extension utilizes the **Gemini 2.5 Flash** (`gemini-2.5-flash`) model through the `@google/generative-ai` SDK. The integration uses a structured prompt and enforced JSON response schema (`responseMimeType: 'application/json'`) that instructs the AI to return a specific JSON object containing a bulleted summary, a single-sentence insight, and an estimated reading time based on a standard rate of 200 words per minute.
 
 ## Security Decisions
 
