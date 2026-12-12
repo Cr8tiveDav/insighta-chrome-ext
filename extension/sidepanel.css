@@ -62,9 +62,10 @@ body {
 }
 
 .logo-icon {
-  font-size: 24px;
-  color: var(--primary);
-  animation: pulse 2s infinite;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-main);
 }
 
 h1 {
@@ -227,6 +228,30 @@ h1 {
   font-size: 13px;
   color: var(--text-muted);
   font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  background-color: rgba(99, 102, 241, 0.1);
+  color: var(--primary);
 }
 
 .badge {

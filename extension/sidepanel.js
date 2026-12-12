@@ -6,13 +6,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const resultState = document.getElementById('result-state');
   const errorText = document.getElementById('error-text');
   const clearBtn = document.getElementById('clear-btn');
+  const cancelBtn = document.getElementById('cancel-btn');
+  const copyBtn = document.getElementById('copy-btn');
 
   // Result Elements
   const timeVal = document.getElementById('time-val');
   const insightContent = document.getElementById('insight-content');
   const summaryList = document.getElementById('summary-list');
 
-
+  let currentResultData = null;
 
   const showState = (state) => {
     summarizeBtn.classList.add('hidden');
@@ -32,6 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const renderResult = (data) => {
+    currentResultData = data;
     timeVal.textContent = `${data.readingTime} min read`;
     insightContent.textContent = data.insight;
     summaryList.innerHTML = '';
@@ -115,6 +118,35 @@ document.addEventListener('DOMContentLoaded', () => {
   summarizeBtn.addEventListener('click', handleSummarize);
   retryBtn.addEventListener('click', () => showState('initial'));
   
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      if (!currentResultData) return;
+      
+      try {
+        const textToCopy = `Key Insight:\n${currentResultData.insight}\n\nSummary:\n${currentResultData.summary.map(s => `• ${s}`).join('\n')}`;
+        await navigator.clipboard.writeText(textToCopy);
+        
+        // Visual feedback
+        const originalHtml = copyBtn.innerHTML;
+        copyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        copyBtn.style.color = 'var(--success)';
+        
+        setTimeout(() => {
+          copyBtn.innerHTML = originalHtml;
+          copyBtn.style.color = '';
+        }, 2000);
+      } catch (err) {
+        console.error('Failed to copy text: ', err);
+      }
+    });
+  }
+  
+  if (cancelBtn) {
+    cancelBtn.addEventListener('click', () => {
+      showState('initial');
+    });
+  }
+
   if (clearBtn) {
     clearBtn.addEventListener('click', async () => {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
