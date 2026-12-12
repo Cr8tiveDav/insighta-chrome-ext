@@ -27,9 +27,9 @@ const FEATURES = [
       "Clones and cleans the active document via chrome.scripting.executeScript, stripping scripts, styles, navbars, footers, and iframes.",
   },
   {
-    title: "Secure Serverless Proxy",
+    title: "Serverless API Proxy",
     description:
-      "Keeps Gemini credentials strictly inside Vercel environment variables and truncates extracted text to 10,000 characters for data minimization.",
+      "Routes extracted text through a dedicated Next.js API endpoint on Vercel and truncates payloads to 10,000 characters for fast, efficient responses.",
   },
   {
     title: "XSS-Safe Rendering",
@@ -132,8 +132,6 @@ export default function Home() {
           </div>
 
           <div className={styles.heroMeta}>
-            <span>Zero client-side API keys</span>
-            <span>•</span>
             <span>Per-URL local caching</span>
             <span>•</span>
             <span>JSON schema enforced</span>
@@ -184,8 +182,8 @@ export default function Home() {
             <span className={styles.eyebrow}>System Design</span>
             <h2 className={styles.sectionTitle}>How Insighta works</h2>
             <p className={styles.sectionDescription}>
-              A clean client-server architecture that keeps credentials off the
-              client while minimizing latency and token usage.
+              A clean client-server pipeline designed to filter page noise,
+              minimize latency, and keep token usage efficient.
             </p>
           </div>
 

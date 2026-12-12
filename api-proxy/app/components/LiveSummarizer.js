@@ -9,12 +9,12 @@ const MAX_CHARS = 10000;
 const SAMPLES = [
   {
     id: "mv3",
-    label: "Chrome MV3 & AI Proxies",
-    text: `Modern browser extensions built on Chrome Manifest V3 shift persistent background pages to event-driven service workers, improving memory efficiency and security across the browser. However, integrating generative AI models directly inside client-side extensions introduces a critical challenge: any API key bundled into extension JavaScript can be extracted from the unpacked source or intercepted in browser DevTools.
+    label: "Chrome MV3 & Side Panel",
+    text: `Modern browser extensions built on Chrome Manifest V3 shift persistent background pages to event-driven service workers, improving memory efficiency and responsiveness across the browser. Combined with Chrome's Side Panel API, extensions can present contextual tools alongside the active tab instead of disappearing inside a transient popup.
 
-A secure production pattern pairs a lightweight Chrome Extension with a dedicated serverless API proxy. Using chrome.scripting.executeScript, the extension extracts readable article text from the active tab while filtering out noisy layout elements like navigation menus, footers, scripts, and iframes. The cleaned payload is passed to the Background Service Worker, which sends it to a Next.js API route hosted on Vercel.
+Using chrome.scripting.executeScript, the extension extracts readable article text from the active tab while filtering out noisy layout elements like navigation menus, footers, scripts, and iframes. The cleaned payload is passed to the Background Service Worker, which sends it to a Next.js API route hosted on Vercel.
 
-On the server, the proxy holds credentials strictly as environment variables, truncates oversized payloads to 10,000 characters to control latency and token usage, and enforces a structured JSON schema using Google Gemini 2.5 Flash. Finally, caching each summary by URL in chrome.storage.local allows returning visitors to view summaries instantaneously with zero redundant network requests.`,
+On the server, the proxy truncates oversized payloads to 10,000 characters to control latency and token usage and enforces a structured JSON schema using Google Gemini 2.5 Flash. Finally, caching each summary by URL in chrome.storage.local allows returning visitors to view summaries instantaneously with zero redundant network requests.`,
   },
   {
     id: "perf",
