@@ -35,7 +35,10 @@ export async function POST(req) {
     const { text } = body;
 
     if (!text || typeof text !== 'string') {
-      return NextResponse.json({ error: 'Invalid or missing text.' }, { status: 400, headers: getCorsHeaders(origin) });
+      return NextResponse.json(
+        { error: 'Invalid or missing text.' },
+        { status: 400, headers: getCorsHeaders(origin) }
+      );
     }
 
     // Data Minimization: Limit to first 10,000 characters
@@ -45,27 +48,29 @@ export async function POST(req) {
     const model = genAI.getGenerativeModel({
       model: 'gemini-2.5-flash',
       generationConfig: {
-        responseMimeType: "application/json",
+        responseMimeType: 'application/json',
         responseSchema: {
           type: SchemaType.OBJECT,
           properties: {
             summary: {
               type: SchemaType.ARRAY,
               items: { type: SchemaType.STRING },
-              description: "A bulleted list of 3-5 main points from the text."
+              description: 'A bulleted list of 3-5 main points from the text.',
             },
             insight: {
               type: SchemaType.STRING,
-              description: "A single, compelling sentence capturing the core message or most surprising takeaway."
+              description:
+                'A single, compelling sentence capturing the core message or most surprising takeaway.',
             },
             readingTime: {
               type: SchemaType.INTEGER,
-              description: "Estimated reading time of the generated summary in minutes. (Assuming 200 words/min)"
-            }
+              description:
+                'Estimated reading time of the generated summary in minutes. (Assuming 200 words/min)',
+            },
           },
-          required: ["summary", "insight", "readingTime"]
-        }
-      }
+          required: ['summary', 'insight', 'readingTime'],
+        },
+      },
     });
 
     const prompt = `Analyze the following webpage content and provide a summary, a key insight, and the estimated reading time.
@@ -78,7 +83,6 @@ export async function POST(req) {
     const responseData = JSON.parse(responseText);
 
     return NextResponse.json(responseData, { headers: getCorsHeaders(origin) });
-
   } catch (error) {
     console.error('Error generating summary:', error);
     return NextResponse.json(
